@@ -1,0 +1,26 @@
+{
+  "name": "dlut-webvpn-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=web run dev",
+    "build": "npm --workspace=web run build",
+    "preview": "npm --workspace=web run preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.shared.json --noEmit && npm --workspace=web run typecheck",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
