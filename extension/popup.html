@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大工 WebVPN 链接转换助手</title>
+    <link rel="stylesheet" href="/src/popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Top Header -->
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+              <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+              <line x1="8" x2="16" y1="12" y2="12" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>大工 WebVPN 助手</h1>
+            <p>纯本地转换 · 快捷键 Alt+Shift+V</p>
+          </div>
+        </div>
+        <button id="open-portal-btn" type="button" class="portal-btn">
+          <span>打开 WebVPN 门户</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="main">
+        <!-- Active Tab One-Click Conversion -->
+        <section class="card" aria-labelledby="tab-section-title">
+          <div class="section-head">
+            <h2 id="tab-section-title">当前标签页</h2>
+            <span id="tab-status-pill" class="pill pill-neutral">检测中</span>
+          </div>
+
+          <div id="tab-url-preview" class="url-preview">正在读取当前标签页链接...</div>
+
+          <div id="tab-notice" class="notice hidden"></div>
+
+          <div class="tab-actions">
+            <button id="tab-primary-btn" type="button" class="btn btn-primary" disabled>
+              用 WebVPN 打开当前页
+            </button>
+            <button id="tab-secondary-btn" type="button" class="btn btn-secondary" disabled>
+              新标签页打开
+            </button>
+          </div>
+        </section>
+
+        <!-- Manual Paste & Extraction -->
+        <section class="card" aria-labelledby="paste-section-title">
+          <div class="section-head">
+            <h2 id="paste-section-title">粘贴通知或链接</h2>
+            <div class="inline-actions">
+              <button id="copy-all-btn" type="button" class="text-btn hidden">复制全部</button>
+              <button id="clear-input-btn" type="button" class="text-btn hidden">清空</button>
+            </div>
+          </div>
+
+          <textarea
+            id="manual-input"
+            class="textarea"
+            rows="3"
+            placeholder="粘贴微信/QQ群通知或单条链接，自动提取并互转（支持无协议头 *.dlut.edu.cn/...）"
+          ></textarea>
+
+          <div id="results-summary" class="results-summary hidden"></div>
+          <div id="results-list" class="results-list"></div>
+        </section>
+
+        <!-- Collapsible Advanced Settings -->
+        <section class="card settings-card">
+          <button
+            id="settings-toggle-btn"
+            type="button"
+            class="settings-toggle"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+          >
+            <span class="settings-title-wrap">
+              <span class="settings-title">高级设置</span>
+              <span id="settings-mode-pill" class="pill pill-neutral">默认大工配置</span>
+            </span>
+            <svg id="settings-chevron" class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div id="settings-panel" class="settings-panel hidden">
+            <div class="field">
+              <label for="setting-vpnhost">WebVPN 网关域名（vpnHost）</label>
+              <input id="setting-vpnhost" type="text" class="input mono" spellcheck="false" />
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="setting-key">AES-128 Key</label>
+                <span id="key-bytes-badge" class="bytes-badge valid">16 / 16 字节</span>
+              </div>
+              <input id="setting-key" type="text" class="input mono" spellcheck="false" />
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="setting-iv">AES-128 IV</label>
+                <span id="iv-bytes-badge" class="bytes-badge valid">16 / 16 字节</span>
+              </div>
+              <input id="setting-iv" type="text" class="input mono" spellcheck="false" />
+            </div>
+
+            <div id="settings-error" class="notice notice-rose hidden"></div>
+
+            <div class="settings-footer">
+              <span class="settings-hint">修改有效后自动保存至本地</span>
+              <button id="reset-settings-btn" type="button" class="btn btn-secondary btn-sm">
+                恢复默认配置
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
+</html>

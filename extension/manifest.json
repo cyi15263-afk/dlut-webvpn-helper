@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "大工 WebVPN 链接转换助手",
+  "version": "1.0.0",
+  "description": "大连理工大学 WebVPN 链接一键互转与群通知智能提取，纯本地加解密，支持右键菜单与快捷键。",
+  "permissions": ["activeTab", "tabs", "contextMenus", "storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "大工 WebVPN 链接转换助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-webvpn": {
+      "suggested_key": {
+        "default": "Alt+Shift+V",
+        "mac": "Alt+Shift+V"
+      },
+      "description": "在原始链接与 WebVPN 链接之间一键切换当前标签页"
+    }
+  }
+}

@@ -1,5 +1,8 @@
 node_modules/
 web/dist/
 web/node_modules/
+extension/dist/
+extension/node_modules/
+release/
 *.tsbuildinfo
 .DS_Store
