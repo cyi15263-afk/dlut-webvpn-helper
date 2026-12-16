@@ -58,7 +58,7 @@ export function AdvancedSettings({
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}

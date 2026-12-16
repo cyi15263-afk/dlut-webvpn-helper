@@ -139,7 +139,7 @@ export function App() {
       <header className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#004b87] text-white shadow-xs">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#004b87] text-white shadow-sm">
               <Link2 className="h-5 w-5" />
             </div>
             <div>
@@ -178,7 +178,7 @@ export function App() {
         {/* Main Workspace Grid */}
         <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
           {/* Left: Input Area */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 lg:sticky lg:top-5 lg:col-span-5">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 lg:sticky lg:top-5 lg:col-span-5">
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="notice-input"
@@ -214,7 +214,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => void handlePasteClipboard()}
-                className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#004b87] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#003b6b] active:scale-[0.99]"
+                className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#004b87] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#003b6b] active:scale-[0.99]"
               >
                 <ClipboardPaste className="h-4 w-4 shrink-0" />
                 <span>一键粘贴剪贴板内容</span>

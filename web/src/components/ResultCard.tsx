@@ -80,7 +80,7 @@ export function ResultCard({ item, index }: ResultCardProps) {
 
   return (
     <article
-      className={`rounded-2xl border bg-white p-4 shadow-xs transition-colors sm:p-5 ${config.accentBorder}`}
+      className={`rounded-2xl border bg-white p-4 shadow-sm transition-colors sm:p-5 ${config.accentBorder}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -136,7 +136,7 @@ export function ResultCard({ item, index }: ResultCardProps) {
               href={safeHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#004b87] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition active:scale-[0.99] hover:bg-[#003b6b]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#004b87] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.99] hover:bg-[#003b6b]"
             >
               <ExternalLink className="h-4 w-4 shrink-0" />
               <span>直接打开</span>
