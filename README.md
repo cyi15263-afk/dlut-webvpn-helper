@@ -26,6 +26,7 @@ dlut-webvpn-helper/
     ├── index.html
     ├── package.json
     ├── vite.config.ts
+    ├── wrangler.jsonc           # Cloudflare Workers Static Assets 部署配置
     └── src/
         ├── App.tsx
         ├── index.css
@@ -39,7 +40,7 @@ dlut-webvpn-helper/
 
 ## 快速开始
 
-环境要求：Node.js 18+（推荐 20/22/24）与 npm。
+环境要求：Node.js 20.19+ 或 22.12+（推荐 22 / 24）与 npm。
 
 ```bash
 # 1. 安装依赖（根目录使用 npm workspaces）
@@ -58,7 +59,16 @@ npm run build
 npm run preview
 ```
 
-也可以在 `web/` 目录下直接运行 `npm run build` 构建静态站点产物；部署时只需将 `web/dist/` 目录托管至任意静态页面服务（如 GitHub Pages、Cloudflare Pages、Vercel 或 Nginx）。
+## Cloudflare 部署
+
+本项目为纯前端静态站点（零后端依赖），支持以下两种 Cloudflare 部署方式：
+
+- **Cloudflare Workers Builds（配合 [`web/wrangler.jsonc`](web/wrangler.jsonc)）**：
+  - **Root directory**：`web`
+  - **Build command**：`npm run build`
+  - **Deploy command**：`npx wrangler deploy`（自动读取 `web/wrangler.jsonc` 中的 `assets.directory = "./dist"` 与 SPA 路由配置）
+- **Cloudflare Pages / 通用静态托管**：
+  - 若从仓库根目录构建：Build command 填 `npm run build`，Build output directory 填 `web/dist`，环境变量 `NODE_VERSION` 设为 `24`（或 `22`）；也可将 `web/dist/` 直接上传至 GitHub Pages、Vercel 或 Nginx。
 
 ## 共享核心模块 API（`shared/webvpn.ts`）
 
