@@ -36,6 +36,13 @@ function buildMv3ArtifactsPlugin(): Plugin {
       JSON.parse(manifestRaw);
       fs.writeFileSync(path.resolve(distDir, 'manifest.json'), manifestRaw);
 
+      // Verify zh_CN locale file copied by Vite publicDir is valid JSON.
+      const localeRaw = fs.readFileSync(
+        path.resolve(distDir, '_locales/zh_CN/messages.json'),
+        'utf8',
+      );
+      JSON.parse(localeRaw);
+
       // Generate real PNG icons (16x16, 48x48, 128x128).
       generateExtensionIcons(path.resolve(distDir, 'icons'));
     },

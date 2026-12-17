@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "大工 WebVPN 链接转换助手",
+    "description": "扩展名称"
+  },
+  "extDescription": {
+    "message": "大连理工大学 WebVPN 链接一键互转与群通知智能提取，纯本地加解密，支持右键菜单与快捷键。",
+    "description": "扩展简短描述"
+  }
+}
