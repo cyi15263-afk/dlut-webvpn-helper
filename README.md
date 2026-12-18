@@ -1,57 +1,90 @@
 # dlut-webvpn-helper · 大连理工大学 WebVPN 链接转换助手
 
-**在线访问**：<https://dlut-webvpn-helper.xyz>（打开即用，手机端可在微信 / QQ 或自带浏览器中直接访问，推荐收藏或添加到桌面）
+纯本地运行的 **大连理工大学（DLUT）WebVPN 链接双向转换工具套件**，提供 **在线网页版** 与 **Edge / Chrome 浏览器扩展（Manifest V3）** 两种使用方式，共用零 DOM 依赖的 TypeScript 核心算法模块。
 
-纯本地运行的 **大连理工大学（DLUT）WebVPN 链接双向转换助手**：支持直接整段粘贴微信 / QQ 群通知，自动提取校内链接并完成 **内网 ↔ WebVPN** 双向加解密转换；同时提供零 DOM 依赖的共享 TypeScript 核心算法模块，方便桌面/移动端网页使用及后续浏览器扩展复用。
+| 使用端 | 适用场景 | 获取与访问方式 |
+| :--- | :--- | :--- |
+| **在线网页版** | 手机微信 / QQ 群通知粘贴、国产手机旧内核浏览器、桌面免安装即开即用 | **在线访问**：<https://dlut-webvpn-helper.xyz> |
+| **Edge / Chrome 扩展** | 电脑端当前网页秒级切换、快捷键、网页右键菜单直达、弹窗提取 | **Microsoft Edge 扩展商店**：[点击直达安装](https://microsoftedge.microsoft.com/addons/detail/gibhnlmnbilakaonpmjoeibmpokmjnkb)（Chrome / 开发者可按下方本地加载） |
 
-> **隐私与安全**：所有文本解析与 AES-128-CFB 加解密均在浏览器本地完成，不会向任何服务器发送或记录您的链接与配置数据。
+> **隐私与安全**：所有文本解析与 AES-128-CFB 加解密均在您的设备本地完成，无任何后端服务器，不会发送、收集或记录您的链接、浏览历史与校园账号密码。
 
 ---
 
 ## 核心痛点与适用场景
 
-- **校外打不开群通知链接**：教务处、学院或导师在微信 / QQ 群发的通知往往混杂中文说明与多条内网链接（甚至省略了 `http://`），校外直接点击无法访问——整段复制粘贴即可批量转换为可用 WebVPN 链接并一键打开。
-- **看不出加密链接原本指向哪**：收到别人转发的 `https://webvpn.dlut.edu.cn/https/57787a78...` 长链接时，粘贴即可一键还原为原始内网域名与路径，方便在校园网环境下直接访问或核对目标系统。
-- **多高校 / 自定义网关需求**：支持自定义 WebVPN 网关域名、`Key` 与 `IV`，并提供官方链接比对自检工具。
+- **校外打不开微信 / QQ 群通知里的链接**：教务处、学院或导师发的通知常混杂中文、标点、邮箱与多条内网地址（甚至省略 `http://`），校外无法直连——整段复制粘贴进网页版或扩展弹窗即可批量转换为 WebVPN 链接并一键打开。
+- **电脑端浏览内网页面突然打不开**：打开 `ehall.dlut.edu.cn` 等校内地址提示超时，无需手动复制粘贴，直接按 **`Alt+Shift+V`** 或点击浏览器工具栏扩展图标，当前标签页瞬间切换为 WebVPN 访问。
+- **看不出加密链接原本指向哪里**：收到他人转发的 `https://webvpn.dlut.edu.cn/https/57787a78...` 长链接时，粘贴或点击即可无损还原为原始内网域名与路径，方便校内直连或核对目标系统。
+- **跨高校 / 自定义网关复用**：网页版与扩展端均支持自定义 `vpnHost`、`Key` 与 `IV`，并提供与官方链接比对的自检工具。
 
 ---
 
 ## 功能特性
 
-### 1. 微信 / QQ 群通知智能提取
-- **整段文本直接粘贴**：支持包含中文、换行、空格与全半角标点的群通知文本，自动提取并去重，无需人工挑选链接。
-- **支持缺省协议头**：自动识别标准 `http(s)://...` 链接以及不带协议头的 `*.dlut.edu.cn/...` 域名链接（缺失协议头时默认补全 `http://` 并在结果卡片标注）。
-- **抗噪声边界处理**：
-  - 自动跳过邮箱地址（如 `jwc@dlut.edu.cn`），避免误判为网页链接。
-  - 自动剥离链接末尾误粘连的中文标点（如 `，`、`。`、`；`、`！`、`、`、`】` 等）与不成对括号，同时完整保留链接本身成对的括号（如 Wikipedia 词条路径）。
-  - 完整保留非标准端口（如 `:8080`）、`?random=...` 查询参数以及 `#/...` 前端单页应用路由锚点。
+### 1. 在线网页版（`web/` · <https://dlut-webvpn-helper.xyz>）
+- **群通知智能提取与抗噪声处理**：
+  - 支持直接整段粘贴含中文、换行、空格与标点的通知，自动识别 `http(s)://...` 与无协议头的 `*.dlut.edu.cn/...` 域名（缺失协议头自动补全 `http://` 并标注）。
+  - 自动跳过邮箱地址（如 `jwc@dlut.edu.cn`），剥离链接末尾误粘连的中文标点与不成对括号，同时保留 URL 本身成对的括号（如 Wikipedia 词条）、非标准端口（如 `:8080`）、`?random=...` 查询参数及 `#/...` 单页路由锚点。
+- **双向无损互转与防重复加密**：
+  - 普通链接自动转 WebVPN（保留 `http` / `https` 与 `http-8080` 等端口段）；WebVPN 链接自动还原（支持省略 `https://` 前缀的 WebVPN 链接与随机 32 位十六进制 IV 前缀）。
+  - 已指向当前配置 `vpnHost` 网关的链接自动识别为门户链接，禁止二次重复加密。
+- **Mobile-First 交互与旧内核兼容性**：
+  - 提供大尺寸输入框、「填入示例通知」、「一键粘贴剪贴板内容」（受限手机端 / 微信 / QQ 内置 WebView 自动降级聚焦并给出长按粘贴提示）、「直接打开」（仅放行 `http:` / `https:` 安全协议）、「复制链接」（含 `execCommand` 降级）与多链接「复制全部转换结果」。
+  - 顶部内置「先登录 WebVPN 门户」快捷入口，底部提供折叠式「高级设置与密钥自检」面板（`localStorage` 本地持久化）。
+  - 样式采用 **Tailwind CSS v3**（无 `@layer` / `oklch` 等高版本 CSS 语法），脚本面向 `es2018 / chrome87 / safari14` 目标编译，兼容国产手机自带旧内核浏览器。
 
-### 2. 双向无损互转与防重复加密
-- **普通链接 → WebVPN 链接**：保留原始协议（`http` / `https`）与端口号（如 `http-8080`、`https-8443`），自动拼接为标准 WebVPN 路径。
-- **WebVPN 链接 → 原始内网链接**：自动识别并解密还原（支持省略 `https://` 前缀的 WebVPN 链接，也兼容使用随机 32 位十六进制 IV 前缀的官方链接）。
-- **门户链接防套娃加密**：对于已指向当前配置 `vpnHost` 网关的链接（如门户登录页或已转换链接），自动识别并禁止二次重复加密。
+### 2. Edge / Chrome 浏览器扩展（`extension/` · Manifest V3）
+正式名称：**大工 WebVPN 链接转换助手**（已配置简体中文 `_locales/zh_CN` 语言包，仅申请最小必要权限 `activeTab`、`tabs`、`contextMenus`、`storage`）：
+- **点击图标一键转换当前页（Popup 弹窗）**：
+  - 普通 `http(s)` 页面显示 **「用 WebVPN 打开当前页」** 与 **「新标签页打开」**。
+  - 已是 WebVPN 加密链接时自动切换为 **「还原为原始校内网址」**（支持当前页跳转或新标签页打开）。
+  - 浏览器内置页面（`edge://`、`chrome://`、`about:` 等）给出清晰提示并禁用跳转按钮，下方手动粘贴区仍可正常使用。
+  - 顶部附 **「打开 WebVPN 门户」** 快捷按钮，方便未认证时快速登录。
+- **快捷键一键切换**：默认 **`Alt+Shift+V`**（可在 `edge://extensions/shortcuts` 或 `chrome://extensions/shortcuts` 自定义），无需打开弹窗即可在原始链接与 WebVPN 链接之间切换当前标签页。
+- **网页右键菜单直达**：
+  - 在任意链接上右键 → **「通过大工 WebVPN 打开此链接」**（若目标已是 WebVPN 链接则自动执行还原），转换后在新标签页打开。
+  - 选中通知文本右键 → **「提取选中文本中的链接并用 WebVPN 打开」**，自动提取首个有效链接并在新标签页打开。
+- **弹窗粘贴提取与配置同步**：Popup 下方支持整段文本提取与单条打开/复制，折叠式「高级设置」将 `vpnHost` / `Key` / `IV` 持久化至 `chrome.storage.local`，弹窗与后台 Service Worker 实时同步生效。
 
-### 3. Mobile-First 交互与旧内核兼容性
-- **剪贴板一键粘贴与降级引导**：提供大尺寸输入框与「一键粘贴剪贴板内容」按钮；在部分权限受限的手机端 / 微信 / QQ 内置 WebView 中无法直接读取剪贴板时，会自动聚焦输入框并给出长按粘贴提示。
-- **卡片化操作与安全直达**：每条识别结果独立展示状态标签（`已转为 WebVPN 链接` / `已还原为原始内网链接` / `已是 WebVPN 门户链接`）、目标主机名、原链接与目标链接，并提供大触控区域「直接打开」（仅放行 `http:` / `https:` 协议）与「复制链接」（含 `execCommand` 降级兼容），多条结果支持「复制全部转换结果」。
-- **便捷门户入口与示例体验**：顶部提供「先登录 WebVPN 门户」快捷入口（随自定义 `vpnHost` 同步更新），空状态下支持一键「填入示例通知」体验完整流程。
-- **老旧移动端浏览器兼容**：样式层采用 **Tailwind CSS v3** 构建（不输出旧内核不识别的 `@layer` / `oklch` 语法），脚本层显式面向 `es2018` / `chrome87` / `safari14` 目标编译，兼顾国产手机自带浏览器内核。
+---
 
-### 4. 高级设置与密钥自检
-- **参数持久化**：可展开「高级设置与密钥自检」面板，自定义 `vpnHost`、`AES-128 Key` 与 `AES-128 IV`（实时校验 16 字节 UTF-8 长度），配置自动保存至浏览器 `localStorage`，支持一键「恢复默认大工配置」。
-- **密钥自检工具**：输入原始内网域名/链接及学校 WebVPN 门户中对应的官方链接，即可验证当前 `Key` 能否正确解密并判断是否与当前 `IV` 完全匹配。
+## 浏览器扩展安装指南
+
+### 方式一：Microsoft Edge 扩展商店安装（推荐）
+
+本扩展已正式上架 **Microsoft Edge Add-ons** 商店，点击直达安装：
+
+- **商店地址**：[大工 WebVPN 链接转换助手 - Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gibhnlmnbilakaonpmjoeibmpokmjnkb)
+
+也可在 Edge 浏览器打开扩展商店搜索 **「大工 WebVPN 链接转换助手」** 点击「获取」，并自动接收后续更新。
+
+### 方式二：本地构建加载（Chrome / 开发者调试）
+
+```bash
+# 1. 进入扩展目录并安装依赖
+cd extension
+npm install
+
+# 2. 构建产物（输出至 extension/dist/）
+npm run build
+```
+
+1. 打开 Edge 浏览器访问 `edge://extensions`（Chrome 访问 `chrome://extensions`）。
+2. 开启页面中的 **「开发人员模式」** 开关。
+3. 点击 **「加载解压缩的扩展」**，选择项目下的 `extension/dist/` 目录即可使用。
 
 ---
 
 ## 转换效果示例
 
-将如下群通知整段粘贴到输入框：
+将如下群通知整段粘贴到网页端或扩展弹窗输入框：
 
 ```text
 请登录 https://ehall.dlut.edu.cn/fp/s?random=0.202612#/?from=notice 或 teach.dlut.edu.cn:8080/student/home（校外用WebVPN），群里发的 https://webvpn.dlut.edu.cn/https/57787a7876706e323032336b6579402468190c56f80f865ae449fe2ddfb88b/share/notice 也能还原
 ```
 
-助手会自动识别出 3 条链接并分别处理：
+会自动识别出 3 条链接并分别处理：
 
 | 原链接 | 识别模式 | 转换结果 |
 | :--- | :--- | :--- |
@@ -69,7 +102,7 @@ WebVPN 链接采用如下路径结构：
 https://<vpnHost>/<protocol[-port]>/<ivHex(32位)><cipherHex><pathname><search><hash>
 ```
 
-- **算法**：使用 `crypto-js` 执行标准 `AES-128-CFB`（`NoPadding`），仅对原始 URL 的 `hostname` 进行加密或解密。
+- **算法**：使用 `crypto-js` 执行标准 `AES-128-CFB`（`NoPadding`），仅对原始 URL 的 `hostname` 进行加解密。
 - **加密**：将 16 字节 UTF-8 `IV` 转为 32 位十六进制字符串作为前缀，后接主机名密文十六进制字符串；若包含非标准端口（如 `:8080`），协议段记为 `http-8080` 或 `https-8443`。
 - **解密**：直接截取路径中前 32 位十六进制作为 `IV`，使用当前 16 字节 `Key` 解密后续密文还原主机名，再拼回协议、端口与原始路径参数（因此只要 `Key` 正确，官方随机 `IV` 生成的链接同样可还原）。
 - **大工默认参数**：
@@ -81,32 +114,48 @@ https://<vpnHost>/<protocol[-port]>/<ivHex(32位)><cipherHex><pathname><search><
 
 ## 技术栈与目录结构
 
-- **前端应用**：React 19 + TypeScript 5.7 + Vite 7 + Tailwind CSS v3（PostCSS + Autoprefixer）+ lucide-react
-- **核心算法与测试**：零 DOM 依赖纯 TypeScript + `crypto-js` + Vitest 3（含与 Node 原生 `node:crypto` `aes-128-cfb` 的一致性测试）
+- **核心算法与单测**：零 DOM 依赖纯 TypeScript + `crypto-js` + Vitest 3（含与 Node 原生 `node:crypto` `aes-128-cfb` 的一致性校验）
+- **网页端（`web/`）**：React 19 + TypeScript 5.7 + Vite 7 + Tailwind CSS v3（PostCSS + Autoprefixer）+ lucide-react
+- **浏览器扩展（`extension/`）**：Manifest V3 + TypeScript 5.7 + Vite 7 + esbuild（单文件打包 Service Worker）+ 原生轻量 CSS
 
 ```text
 dlut-webvpn-helper/
-├── package.json                    # npm workspaces 根配置与统一脚本入口
-├── tsconfig.shared.json            # 共享模块无 DOM（仅 ES2022）的 TS 校验配置
+├── package.json                         # npm workspaces 根配置与脚本入口
+├── tsconfig.shared.json                 # 共享模块无 DOM（ES2022 + WebWorker）TS 配置
 ├── shared/
-│   ├── webvpn.ts                   # 纯 TypeScript 核心算法（零 DOM / window 依赖）
-│   └── webvpn.test.ts              # 单元测试（含与 Node 原生 aes-128-cfb 一致性校验）
-└── web/                            # Vite + React + TypeScript + Tailwind CSS v3 纯静态前端
-    ├── index.html
+│   ├── webvpn.ts                        # 纯 TypeScript 核心算法（零 DOM / window 依赖）
+│   └── webvpn.test.ts                   # 单元测试（含与 Node 原生 aes-128-cfb 一致性校验）
+├── web/                                 # 纯静态网页前端（部署于 dlut-webvpn-helper.xyz）
+│   ├── index.html
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   ├── vite.config.ts
+│   ├── wrangler.jsonc                   # Cloudflare Workers Static Assets 部署配置
+│   └── src/
+│       ├── App.tsx
+│       ├── index.css
+│       ├── main.tsx
+│       ├── components/
+│       │   ├── AdvancedSettings.tsx
+│       │   └── ResultCard.tsx
+│       └── utils/
+│           └── storage.ts
+└── extension/                           # Edge / Chrome Manifest V3 浏览器扩展
+    ├── manifest.json                    # MV3 配置（含 default_locale 与 Alt+Shift+V）
+    ├── popup.html                       # 扩展弹窗入口
     ├── package.json
-    ├── postcss.config.js           # PostCSS 配置（tailwindcss + autoprefixer）
-    ├── tailwind.config.js          # Tailwind CSS v3 内容扫描配置
-    ├── vite.config.ts              # Vite 构建配置（含 es2018/chrome87/safari14 兼容目标）
-    ├── wrangler.jsonc              # Cloudflare Workers Static Assets 部署配置
+    ├── vite.config.ts                   # 打包 popup 并通过 esbuild 生成单文件 background.js
+    ├── tsconfig*.json
+    ├── public/_locales/zh_CN/
+    │   └── messages.json                # 简体中文语言包
+    ├── scripts/
+    │   └── generate-icons.mjs           # 纯 Node 生成 16/48/128 PNG 图标
     └── src/
-        ├── App.tsx                 # 主界面、剪贴板粘贴、批量复制与状态汇总
-        ├── index.css               # Tailwind v3 样式入口与移动端基础交互样式
-        ├── main.tsx
-        ├── components/
-        │   ├── AdvancedSettings.tsx # 自定义配置持久化与密钥自检面板
-        │   └── ResultCard.tsx      # 单条转换结果卡片与降级复制逻辑
-        └── utils/
-            └── storage.ts          # localStorage 读写与剪贴板兼容工具
+        ├── background.ts                # Service Worker（右键菜单与快捷键监听）
+        ├── popup.ts                     # 弹窗逻辑与实时提取交互
+        ├── popup.css
+        └── storage.ts                   # chrome.storage.local 配置持久化与 URL 分析
 ```
 
 ---
@@ -115,28 +164,39 @@ dlut-webvpn-helper/
 
 环境要求：Node.js 20.19+ 或 22.12+（推荐 22 / 24）与 npm。
 
+### 网页端与核心测试（仓库根目录）
+
 ```bash
 # 1. 安装依赖（根目录使用 npm workspaces）
 npm install
 
-# 2. 启动本地开发服务器
+# 2. 启动网页端本地开发服务器
 npm run dev
 
 # 3. 运行类型检查（shared 无 DOM 检查 + web 检查）与单元测试
 npm run check
 
-# 4. 构建纯静态产物（输出至 web/dist/）
+# 4. 构建网页端静态产物（输出至 web/dist/）
 npm run build
 
-# 5. 本地预览构建产物
+# 5. 本地预览网页端构建产物
 npm run preview
+```
+
+### 浏览器扩展（`extension/`）
+
+```bash
+cd extension
+npm install
+npm run build   # 生成可加载产物至 extension/dist/
+npm run dev     # 监听文件变更自动增量构建
 ```
 
 ---
 
-## Cloudflare 部署
+## Cloudflare 部署（网页端）
 
-本项目为纯前端静态站点（零后端依赖），支持以下两种 Cloudflare 部署方式：
+网页端为纯前端静态站点（零后端依赖），支持以下两种 Cloudflare 部署方式：
 
 - **Cloudflare Workers Builds（配合 [`web/wrangler.jsonc`](web/wrangler.jsonc)）**：
   - **Root directory**：`web`
@@ -165,5 +225,5 @@ npm run preview
 
 ## 使用说明与限制
 
-1. **首次访问需先建立认证会话**：首次打开转换后的 WebVPN 链接前，请先点击页面右上角「先登录 WebVPN 门户」（或访问 `https://webvpn.dlut.edu.cn`）完成统一身份认证。
+1. **首次访问需先建立认证会话**：首次打开转换后的 WebVPN 链接前，请先点击「先登录 WebVPN 门户」（或访问 `https://webvpn.dlut.edu.cn`）完成统一身份认证。
 2. **部分内网系统的访问限制**：部分强校验校园网出口 IP、或学校策略限制校外 WebVPN 代理访问的系统，仍需连接校园网或学校 VPN 客户端后访问。
